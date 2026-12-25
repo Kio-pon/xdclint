@@ -1,0 +1,8 @@
+- id: xdclint
+  name: xdclint
+  description: Check Vivado XDC pin constraints against the top-level HDL module
+  entry: xdclint
+  language: python
+  files: \.(xdc|v|sv|vh|svh|vhd|vhdl)$
+  # The files belong together, so list all of them in args.
+  pass_filenames: false

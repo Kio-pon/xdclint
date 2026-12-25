@@ -1,0 +1,22 @@
+name: xdclint
+description: Check Vivado XDC pin constraints against the top-level HDL module, without Vivado
+inputs:
+  paths:
+    description: XDC and HDL files or directories, one per line. Wildcards are allowed.
+    required: true
+  top:
+    description: Name of the top-level module or entity.
+    default: ""
+  args:
+    description: More xdclint arguments, one per line, for example --strict or --ignore-port=ddr3_*
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_TOP: ${{ inputs.top }}
+        INPUT_ARGS: ${{ inputs.args }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ACTION_PATH/action.sh"
