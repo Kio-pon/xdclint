@@ -69,9 +69,9 @@ xdclint constraints/pins.xdc constraints/timing.xdc rtl/top.sv
 ```
 
 Directories are searched for XDC and HDL files, leaving out the ones that Vivado
-generates, such as `project.runs`. If more than one module could be
-the top, xdclint lists them and asks for `--top NAME`. Without any HDL file it
-runs the rules that need only the XDC.
+generates, such as `project.runs`. If more than one module could be the top,
+xdclint lists them and asks for `--top NAME`. Without any HDL file it runs the
+rules that need only the XDC.
 
 | Option | Meaning |
 |---|---|
@@ -147,7 +147,7 @@ with a Vivado run.
   matched by name only.
 - `no-iostandard` skips differential pairs, because transceiver pins have no
   `IOSTANDARD` and always come in pairs. `unpinned-port` accepts a pair if its P
-  half has a pin, because many board files name only that one. Pairs are
+  half has a pin, because some board files name only that one. Pairs are
   recognised by name: `clk_p` and `clk_n`, or `rxP` and `rxN`.
 - The `DDR_*` and `FIXED_IO_*` ports of a Zynq-7000 processing system are not
   reported as unpinned.
@@ -157,7 +157,8 @@ with a Vivado run.
 Version 0.1.0 was compared with other tools and run on public repositories.
 
 - Tcl: on 351 XDC files with 11,094 pin assignments, it read the same assignments
-  as Tcl 8.6, except in five broken files, and it reported all five.
+  as Tcl 8.6, except in five broken files, and it reported all five. 27 of the 351
+  are Digilent's master files with the pins uncommented.
 - Ports: for 260 Verilog and SystemVerilog modules with 2,832 ports, it found the
   same names and ranges as Verilator 5.032. The VHDL reader has only been checked
   by the tests and by running it on projects.

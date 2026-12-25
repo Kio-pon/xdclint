@@ -74,7 +74,7 @@ def _partner(name: str) -> str | None:
 
 
 def _p_half(name: str) -> str | None:
-    """The P half of the pair a name belongs to. Many board files pin only this one."""
+    """The P half of the pair a name belongs to. Some board files pin only this one."""
     match = _PAIR.fullmatch(name)
     if not match:
         return None
@@ -243,7 +243,7 @@ class _Checker:
             name = bit.split("[")[0]
             if not item.value or bit in have or self.is_ignored(bit):
                 continue
-            # Transceiver pins take no IOSTANDARD and always come in pairs. Many
+            # Transceiver pins take no IOSTANDARD and always come in pairs. Some
             # board files pin only the P half, so without HDL accept that too.
             partner = _partner(name)
             if partner in names or (partner and not self.top and _p_half(name) == name):
